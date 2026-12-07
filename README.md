@@ -1,16 +1,152 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# InspireBliss Events
 
-Currently, two official plugins are available:
+### Creating Experiences. Delivering Excellence.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+InspireBliss Events is a modern, responsive event management and portfolio website designed to showcase corporate events, sports events, live entertainment, conferences, and memorable experiences.
 
-## React Compiler
+The website delivers a premium digital experience through elegant design, interactive event galleries, smooth animations, and user-friendly navigation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Modern and premium UI design
+- Fully responsive mobile, tablet, and desktop layouts
+- Interactive hero banner slider
+- Dynamic event portfolio
+- Category-based event filtering
+- Multiple image galleries with popup previews
+- Smooth scroll animations
+- Interactive hover effects
+- Lazy loading for gallery images
+- WhatsApp and social media integration
+- Contact information and business enquiry section
+- Back-to-top navigation
+- Reusable React components
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| React.js | Frontend development |
+| Vite | Build tool |
+| JavaScript ES6+ | Application logic |
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| Swiper.js | Interactive image sliders |
+| AOS | Scroll-based animations |
+| React Icons | UI and social media icons |
+| Git & GitHub | Version control |
+
+## Event Categories
+
+- Corporate Events
+- Sports Events
+- Live Events
+- Conferences
+
+## Project Structure
+
+```text
+event-website/
+├── public/
+├── src/
+│   ├── assets/
+│   │   └── banners/
+│   │       └── events/
+│   ├── components/
+│   │   ├── TopBar.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── About.jsx
+│   │   ├── Services.jsx
+│   │   ├── Gallery.jsx
+│   │   ├── Contact.jsx
+│   │   └── Footer.jsx
+│   ├── data/
+│   │   ├── events.js
+│   │   └── contact.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── package.json
+├── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Akhilesh-Rastogi-au19/InspireBliss-Events.New.git
+```
+
+### Navigate to the Project Directory
+
+```bash
+cd InspireBliss-Events.New
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start the Development Server
+
+```bash
+npm run dev
+```
+
+### Create a Production Build
+
+```bash
+npm run build
+```
+
+### Preview the Production Build
+
+```bash
+npm run preview
+```
+
+## Website Sections
+
+- Home
+- About Us
+- Our Services
+- Event Gallery
+- Contact Us
+- Footer
+
+## Design Philosophy
+
+The website follows a premium visual identity using navy blue, gold, and white, combined with modern typography, elegant layouts, and smooth transitions to reflect the professionalism of InspireBliss Events.
+
+## Live Website
+
+Deployment link coming soon.
+
+## Future Enhancements
+
+- SEO optimization
+- Advanced image optimization
+- Dedicated event details pages
+- Online event enquiry form
+- Performance improvements
+
+## Developer
+
+**Akhilesh Rastogi**
+
+React.js | MERN Stack Developer
+
+GitHub: https://github.com/Akhilesh-Rastogi-au19
+
+## Copyright
+
+© 2026 InspireBliss Events. All Rights Reserved.
+
+Developed for InspireBliss Events with a focus on creativity, performance, responsiveness, and user experience.
