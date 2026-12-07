@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   FaInstagram,
   FaFacebookF,
@@ -7,10 +8,49 @@ import {
 } from "react-icons/fa";
 
 import contact from "../data/contact";
+import { gsap, useGSAP, runWithMotion } from "../lib/gsap";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
+  const footerRef = useRef(null);
+
+  useGSAP(
+    () => {
+      runWithMotion(() => {
+        gsap.from(".footer-container > *", {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".footer-container",
+            start: "top 88%",
+            once: true,
+          },
+        });
+
+        gsap.from(".footer-bottom", {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".footer-bottom",
+            start: "top 95%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: footerRef }
+  );
+
   return (
-    <footer className="main-footer">
+    <footer ref={footerRef} className="main-footer">
 
       <div className="footer-container">
 
@@ -130,7 +170,7 @@ function Footer() {
       <div className="footer-bottom">
 
         <p>
-          © {new Date().getFullYear()} InspireBliss Events.
+          © {CURRENT_YEAR} InspireBliss Events.
           All Rights Reserved.
         </p>
 

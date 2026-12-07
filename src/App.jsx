@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { ScrollTrigger } from "./lib/gsap";
 
 import TopBar from "./components/TopBar";
 import Navbar from "./components/Navbar";
@@ -15,18 +14,13 @@ import Footer from "./components/Footer";
 import "./index.css";
 
 function App() {
-
   useEffect(() => {
-    AOS.init({
-      duration: 800,
-      offset: 80,
-      once: true,
-      easing: "ease-out-cubic",
-      disable: () =>
-        window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches,
-    });
+    const handleLoad = () => {
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener("load", handleLoad);
+    return () => window.removeEventListener("load", handleLoad);
   }, []);
 
   return (

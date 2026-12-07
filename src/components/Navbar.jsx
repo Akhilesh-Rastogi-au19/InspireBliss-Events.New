@@ -1,11 +1,80 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { gsap, ScrollTrigger, useGSAP, runWithMotion } from "../lib/gsap";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const progressRef = useRef(null);
+
+  useGSAP(
+    () => {
+      runWithMotion(() => {
+        gsap.from(".logo, .nav-links a", {
+          y: -14,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+
+        ScrollTrigger.create({
+          start: 40,
+          end: "max",
+          toggleClass: {
+            targets: navRef.current,
+            className: "navbar--scrolled",
+          },
+        });
+
+        if (progressRef.current) {
+          gsap.fromTo(
+            progressRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: document.documentElement,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.15,
+              },
+            }
+          );
+        }
+      });
+    },
+    { scope: navRef }
+  );
+
+  useGSAP(
+    () => {
+      if (!menuOpen || !window.matchMedia("(max-width: 900px)").matches) {
+        return;
+      }
+
+      runWithMotion(() => {
+        gsap.fromTo(
+          ".nav-links.active a",
+          { y: -10, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.3,
+            stagger: 0.04,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      });
+    },
+    { scope: navRef, dependencies: [menuOpen], revertOnUpdate: true }
+  );
 
   return (
-    <header className="navbar">
+    <header ref={navRef} className="navbar">
       <div className="navbar-container">
 
         <a href="#home" className="logo">
@@ -51,6 +120,10 @@ function Navbar() {
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
 
+      </div>
+
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div ref={progressRef} className="scroll-progress-bar" />
       </div>
     </header>
   );

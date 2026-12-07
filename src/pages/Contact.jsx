@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   FaPhoneAlt,
   FaWhatsapp,
@@ -8,8 +9,42 @@ import {
 } from "react-icons/fa";
 
 import contact from "../data/contact";
+import { gsap, useGSAP, runWithMotion, revealHeading, revealCards } from "../lib/gsap";
 
 function Contact() {
+  const contactRef = useRef(null);
+
+  useGSAP(
+    () => {
+      runWithMotion(() => {
+        revealHeading(".contact-heading > *", ".contact-heading");
+        revealCards(".contact-card", ".contact-grid", {
+          y: 38,
+          scale: 0.95,
+          stagger: 0.08,
+          start: "top 84%",
+        });
+
+        if (contactRef.current?.querySelector(".contact-cta")) {
+          gsap.from(".contact-cta", {
+            y: 24,
+            scale: 0.94,
+            opacity: 0,
+            duration: 0.65,
+            ease: "back.out(1.4)",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: ".contact-cta",
+              start: "top 92%",
+              once: true,
+            },
+          });
+        }
+      });
+    },
+    { scope: contactRef }
+  );
+
   const contactItems = [
     {
       icon: <FaPhoneAlt />,
@@ -56,7 +91,7 @@ function Contact() {
   ];
 
   return (
-    <section id="contact" className="contact-section">
+    <section ref={contactRef} id="contact" className="contact-section">
 
       <div className="contact-container">
 

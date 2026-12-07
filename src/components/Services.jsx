@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import events from "../data/events";
 import { FaArrowRight } from "react-icons/fa";
+import { useGSAP, runWithMotion, revealHeading, revealCards } from "../lib/gsap";
 
 const descriptions = {
     "Corporate Events":
@@ -16,6 +18,7 @@ const descriptions = {
 };
 
 function Services() {
+    const servicesRef = useRef(null);
 
     const categories = [
         ...new Set(events.map((event) => event.category)),
@@ -41,8 +44,21 @@ function Services() {
         };
     });
 
+    useGSAP(
+        () => {
+            runWithMotion(() => {
+                revealHeading(".services-heading > *", ".services-heading");
+                revealCards(".service-card", ".services-grid", {
+                    y: 44,
+                    stagger: 0.12,
+                });
+            });
+        },
+        { scope: servicesRef }
+    );
+
     return (
-        <section id="services" className="services-section">
+        <section ref={servicesRef} id="services" className="services-section">
 
             <div className="services-container">
 
@@ -62,13 +78,11 @@ function Services() {
 
                 <div className="services-grid">
 
-                    {services.map((service, index) => (
+                    {services.map((service) => (
 
                         <article
                             className="service-card"
                             key={service.title}
-                            data-aos="fade-up"
-                            data-aos-delay={index * 100}
                         >
 
                             <div className="service-image">

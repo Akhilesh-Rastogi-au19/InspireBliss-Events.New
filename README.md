@@ -33,7 +33,7 @@ The website delivers a premium digital experience through elegant design, intera
 | HTML5 | Website structure |
 | CSS3 | Styling and responsive design |
 | Swiper.js | Interactive image sliders |
-| AOS | Scroll-based animations |
+| GSAP & ScrollTrigger | Scroll-based and UI animations |
 | React Icons | UI and social media icons |
 | Git & GitHub | Version control |
 

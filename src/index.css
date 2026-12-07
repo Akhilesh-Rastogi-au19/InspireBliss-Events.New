@@ -56,11 +56,18 @@ a {
 /* ================= NAVBAR ================= */
 
 .navbar {
-  background: white;
+  background: rgba(255, 255, 255, 0.98);
   position: sticky;
   top: 0;
   z-index: 1000;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(21, 27, 41, 0.12);
 }
 
 .navbar-container {
@@ -70,6 +77,30 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: padding 0.3s ease;
+}
+
+.navbar--scrolled .navbar-container {
+  padding: 15px 5%;
+}
+
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(181, 139, 66, 0.14);
+  overflow: hidden;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #b58b42, #e0bd75);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .logo {
@@ -96,7 +127,7 @@ a {
 .nav-links a {
   font-size: 15px;
   font-weight: 600;
-  transition: 0.3s;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 .nav-links a:hover {
@@ -175,21 +206,45 @@ a {
   position: relative;
   min-height: 580px;
   height: 78vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide-bg-wrap {
+  position: absolute;
+  inset: -8% 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-slide-bg {
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  display: flex;
-  align-items: center;
+  will-change: transform;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     90deg,
     rgba(0, 0, 0, 0.80),
     rgba(0, 0, 0, 0.20)
   );
+}
+
+.hero-parallax-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  will-change: transform, opacity;
 }
 
 .hero-content {
@@ -237,7 +292,7 @@ a {
   font-size: 14px;
   font-weight: 600;
   border-radius: 4px;
-  transition: 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .hero-primary-btn {
@@ -348,6 +403,11 @@ a {
   position: relative;
 }
 
+.about-image-frame {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
 .about-image img {
   width: 100%;
   height: 440px;
@@ -391,7 +451,7 @@ a {
   font-size: 14px;
   font-weight: 600;
   margin-top: 12px;
-  transition: 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .about-btn:hover {
@@ -476,7 +536,7 @@ a {
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  transition: 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .filter-btn.active,
@@ -501,11 +561,11 @@ a {
   overflow: hidden;
   background: white;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-  transition: 0.3s ease;
+  transition: translate 0.3s ease, box-shadow 0.3s ease;
 }
 
 .event-card:hover {
-  transform: translateY(-5px);
+  translate: 0 -5px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
@@ -735,11 +795,12 @@ a {
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: 0.3s ease;
+  transition: translate 0.3s ease, box-shadow 0.3s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
+  translate: 0 -6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 .service-image {
@@ -862,12 +923,12 @@ a {
   padding: 35px 20px;
   border-radius: 8px;
   border: 1px solid #eeeeee;
-  transition: 0.3s ease;
+  transition: translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   overflow-wrap: anywhere;
 }
 
 .contact-card:hover {
-  transform: translateY(-5px);
+  translate: 0 -5px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
   border-color: #b58b42;
 }
@@ -918,7 +979,7 @@ a {
   border-radius: 5px;
   text-decoration: none;
   font-weight: 600;
-  transition: 0.3s;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .contact-cta:hover {
@@ -1130,5 +1191,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .scroll-progress-track {
+    display: none;
   }
 }

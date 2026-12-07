@@ -1,7 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaArrowRight, FaImages } from "react-icons/fa";
-import AOS from "aos";
 import events from "../data/events";
+import {
+  gsap,
+  ScrollTrigger,
+  useGSAP,
+  runWithMotion,
+  revealHeading,
+} from "../lib/gsap";
 
 function Gallery() {
   const [selectedCategory, setSelectedCategory] =
@@ -10,10 +16,130 @@ function Gallery() {
   const [selectedEvent, setSelectedEvent] =
     useState(null);
 
-  // Refresh animation when category changes
+  const galleryRef = useRef(null);
+  const hasFilteredRef = useRef(false);
+
+  // Close modal on Escape key
   useEffect(() => {
-    AOS.refreshHard();
-  }, [selectedCategory]);
+    if (!selectedEvent) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedEvent(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedEvent]);
+
+  // Initial ScrollTrigger animations for heading and filter buttons
+  useGSAP(
+    () => {
+      runWithMotion(() => {
+        revealHeading(".gallery-heading > *", ".gallery-heading");
+
+        gsap.from(".filter-btn", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".gallery-filters",
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: galleryRef }
+  );
+
+  // ScrollTrigger batch reveal on first load, and staggered transition on filter change
+  useGSAP(
+    () => {
+      runWithMotion(() => {
+        if (!hasFilteredRef.current) {
+          gsap.set(".event-card", { y: 40, scale: 0.94, opacity: 0 });
+
+          ScrollTrigger.batch(".event-card", {
+            start: "top 88%",
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.65,
+                stagger: 0.1,
+                ease: "power3.out",
+                overwrite: true,
+                clearProps: "transform,opacity",
+              }),
+          });
+        } else {
+          gsap.fromTo(
+            ".event-card",
+            { y: 26, scale: 0.95, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.06,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            }
+          );
+
+          ScrollTrigger.refresh();
+        }
+      });
+    },
+    { scope: galleryRef, dependencies: [selectedCategory], revertOnUpdate: true }
+  );
+
+  // Modal reveal animation
+  useGSAP(
+    () => {
+      if (!selectedEvent) return;
+
+      runWithMotion(() => {
+        gsap.from(".gallery-modal", {
+          opacity: 0,
+          duration: 0.25,
+          ease: "power2.out",
+        });
+
+        gsap.from(".gallery-modal-content", {
+          y: 28,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.35,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+
+        gsap.from(".modal-images img", {
+          y: 18,
+          opacity: 0,
+          duration: 0.35,
+          stagger: 0.04,
+          delay: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+      });
+    },
+    { scope: galleryRef, dependencies: [selectedEvent], revertOnUpdate: true }
+  );
+
+  const handleCategoryChange = (category) => {
+    hasFilteredRef.current = true;
+    setSelectedCategory(category);
+  };
 
   // Automatically generate categories
   const categories = [
@@ -30,15 +156,12 @@ function Gallery() {
         );
 
   return (
-    <section id="gallery" className="gallery-section">
+    <section ref={galleryRef} id="gallery" className="gallery-section">
       <div className="gallery-container">
 
         {/* Gallery Heading */}
 
-        <div
-          className="gallery-heading"
-          data-aos="fade-up"
-        >
+        <div className="gallery-heading">
           <p className="section-label">
             OUR PORTFOLIO
           </p>
@@ -52,10 +175,7 @@ function Gallery() {
 
         {/* Category Filters */}
 
-        <div
-          className="gallery-filters"
-          data-aos="fade-up"
-        >
+        <div className="gallery-filters">
           {categories.map((category) => (
             <button
               key={category}
@@ -65,7 +185,7 @@ function Gallery() {
                   : ""
               }`}
               onClick={() =>
-                setSelectedCategory(category)
+                handleCategoryChange(category)
               }
             >
               {category}
@@ -76,12 +196,10 @@ function Gallery() {
         {/* Event Cards */}
 
         <div className="gallery-grid">
-          {filteredEvents.map((event, index) => (
+          {filteredEvents.map((event) => (
             <article
               className="event-card"
               key={event.id}
-              data-aos="zoom-in"
-              data-aos-delay={(index % 3) * 100}
             >
               <div className="event-image">
 
