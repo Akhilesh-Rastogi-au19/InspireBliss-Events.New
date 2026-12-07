@@ -61,13 +61,37 @@ function Gallery() {
   useGSAP(
     () => {
       runWithMotion(() => {
-        if (!hasFilteredRef.current) {
-          gsap.set(".event-card", { y: 40, scale: 0.94, opacity: 0 });
+        const cards = gsap.utils.toArray(".event-card");
+        if (!cards.length) return;
 
-          ScrollTrigger.batch(".event-card", {
-            start: "top 88%",
-            once: true,
-            onEnter: (batch) =>
+        if (!hasFilteredRef.current) {
+          const triggerY = window.innerHeight * 0.88;
+          const visibleCards = cards.filter((card) => {
+            const rect = card.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < triggerY;
+          });
+          const belowFoldCards = cards.filter(
+            (card) => card.getBoundingClientRect().top >= triggerY
+          );
+
+          if (visibleCards.length) {
+            gsap.fromTo(
+              visibleCards,
+              { y: 30, scale: 0.95, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              }
+            );
+          }
+
+          if (belowFoldCards.length) {
+            const revealBatch = (batch) =>
               gsap.to(batch, {
                 y: 0,
                 scale: 1,
@@ -77,11 +101,21 @@ function Gallery() {
                 ease: "power3.out",
                 overwrite: true,
                 clearProps: "transform,opacity",
-              }),
-          });
+              });
+
+            gsap.set(belowFoldCards, { y: 40, scale: 0.94, opacity: 0 });
+
+            ScrollTrigger.batch(belowFoldCards, {
+              start: "top 88%",
+              once: true,
+              onEnter: revealBatch,
+              onEnterBack: revealBatch,
+            });
+          }
         } else {
+          gsap.killTweensOf(cards);
           gsap.fromTo(
-            ".event-card",
+            cards,
             { y: 26, scale: 0.95, opacity: 0 },
             {
               y: 0,
